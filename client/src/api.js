@@ -1,9 +1,17 @@
-import axios from 'axios';
+import axios from "axios";
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    "https://notes-app-backend-zuru.onrender.com",
   timeout: 10000,
 });
-export const getNotes = (search, signal) => api.get('/notes', { params: { search }, signal });
-export const createNote = note => api.post('/notes', note);
-export const updateNote = (id, data) => api.put(`/notes/${id}`, data);
-export const deleteNote = id => api.delete(`/notes/${id}`);
+
+export const getNotes = (search, signal) =>
+  api.get("/api/notes", { params: { search }, signal });
+
+export const createNote = (note) => api.post("/api/notes", note);
+
+export const updateNote = (id, data) => api.put(`/api/notes/${id}`, data);
+
+export const deleteNote = (id) => api.delete(`/api/notes/${id}`);
